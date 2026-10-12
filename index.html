@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Shoko</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --pink:    #f985c5;
+      --purple:  #b87fff;
+      --yellow:  #ffe66d;
+      --sky:     #a8edff;
+      --white:   #fff9fe;
+      --deep:    #5b2d8e;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #fce4f7 0%, #dce9ff 40%, #fef9d7 70%, #d6f9ff 100%);
+      font-family: 'Quicksand', sans-serif;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .sparkles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .sparkle {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      animation: floatUp linear infinite;
+      opacity: 0;
+    }
+    @keyframes floatUp {
+      0%   { transform: translateY(110vh) scale(0); opacity: 0; }
+      10%  { opacity: 1; }
+      90%  { opacity: 0.8; }
+      100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+    }
+
+    .star {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background: var(--yellow);
+      clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+      animation: twinkle 2s ease-in-out infinite;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 1; transform: scale(1) rotate(0deg); }
+      50%       { opacity: 0.4; transform: scale(0.7) rotate(20deg); }
+    }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: scale(0.7); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+    .center-card {
+      position: relative;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border: 3px solid var(--pink);
+      border-radius: 32px;
+      padding: 40px 48px;
+      text-align: center;
+      max-width: 440px;
+      width: 90vw;
+      box-shadow:
+        0 0 0 6px rgba(249, 133, 197, 0.25),
+        0 20px 60px rgba(184, 127, 255, 0.3),
+        0 0 80px rgba(249, 133, 197, 0.15);
+      animation: cardIn 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .card-banner {
+      font-family: 'Pacifico', cursive;
+      font-size: 15px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--purple);
+      margin-bottom: 8px;
+    }
+
+    .card-title {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(36px, 8vw, 54px);
+      line-height: 1.1;
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 6px;
+    }
+
+    .card-name {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(42px, 10vw, 64px);
+      background: linear-gradient(135deg, var(--purple), #ff87b2, var(--yellow));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 20px;
+      filter: drop-shadow(0 2px 8px rgba(184,127,255,0.4));
+    }
+
+    .divider {
+      width: 80%;
+      height: 3px;
+      margin: 0 auto 20px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, transparent, var(--pink), var(--purple), var(--pink), transparent);
+    }
+
+    .card-message {
+      font-size: 17px;
+      line-height: 1.75;
+      color: var(--deep);
+      font-weight: 600;
+    }
+
+    .card-message span {
+      color: var(--pink);
+      font-weight: 700;
+    }
+
+    .card-footer {
+      margin-top: 22px;
+      font-size: 13px;
+      color: #c084d8;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .card-wrapper {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+      padding: 80px;
+    }
+
+    .sticker {
+      position: absolute;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .sticker img {
+      width: 130px;
+      height: 130px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 16px rgba(184, 127, 255, 0.6));
+      transition: transform 0.3s ease;
+    }
+    .sticker:hover img {
+      transform: scale(1.18) rotate(-6deg);
+    }
+
+    .sticker-tl {
+      top: 0; left: 0;
+      transform: rotate(-12deg);
+      animation: stickerBounce 3s ease-in-out infinite;
+      animation-delay: 0s;
+    }
+    .sticker-tr {
+      top: 0; right: 0;
+      transform: rotate(10deg);
+      animation: stickerBounce 3s ease-in-out infinite;
+      animation-delay: 0.5s;
+    }
+    .sticker-bl {
+      bottom: 0; left: 0;
+      transform: rotate(10deg);
+      animation: stickerBounce 3s ease-in-out infinite;
+      animation-delay: 1s;
+    }
+    .sticker-br {
+      bottom: 0; right: 0;
+      transform: rotate(-10deg);
+      animation: stickerBounce 3s ease-in-out infinite;
+      animation-delay: 1.5s;
+    }
+
+    @keyframes stickerBounce {
+      0%, 100% { translate: 0 0; }
+      50%       { translate: 0 -10px; }
+    }
+
+    .sticker-label {
+      font-family: 'Pacifico', cursive;
+      font-size: 12px;
+      color: var(--deep);
+      margin-top: 4px;
+      text-shadow: 0 1px 4px rgba(255,255,255,0.9);
+    }
+
+    .ribbon {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 7px;
+      background: linear-gradient(90deg,
+        #ff6b9d, #ff9e6b, #ffe66d, #a8ff78, #a8edff, #b87fff, #ff6b9d);
+      background-size: 200% 100%;
+      animation: rainbowSlide 4s linear infinite;
+      z-index: 20;
+    }
+    .ribbon-bottom {
+      top: auto;
+      bottom: 0;
+    }
+    @keyframes rainbowSlide {
+      from { background-position: 0% 0%; }
+      to   { background-position: 200% 0%; }
+    }
+
+    .cloud {
+      position: fixed;
+      opacity: 0.25;
+      pointer-events: none;
+      z-index: 0;
+      animation: driftCloud linear infinite;
+    }
+    .cloud svg { fill: white; }
+    @keyframes driftCloud {
+      from { transform: translateX(-200px); }
+      to   { transform: translateX(110vw); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ribbon"></div>
+  <div class="ribbon ribbon-bottom"></div>
+
+  <div class="sparkles" id="sparkles"></div>
+
+  <div class="cloud" style="top:15%;animation-duration:28s;animation-delay:-5s;width:160px;">
+    <svg viewBox="0 0 200 80"><ellipse cx="100" cy="60" rx="90" ry="30"/><ellipse cx="70" cy="50" rx="55" ry="35"/><ellipse cx="130" cy="45" rx="50" ry="32"/></svg>
+  </div>
+  <div class="cloud" style="top:55%;animation-duration:36s;animation-delay:-15s;width:120px;">
+    <svg viewBox="0 0 200 80"><ellipse cx="100" cy="60" rx="90" ry="30"/><ellipse cx="70" cy="50" rx="55" ry="35"/><ellipse cx="130" cy="45" rx="50" ry="32"/></svg>
+  </div>
+  <div class="cloud" style="top:80%;animation-duration:22s;animation-delay:-8s;width:100px;">
+    <svg viewBox="0 0 200 80"><ellipse cx="100" cy="60" rx="90" ry="30"/><ellipse cx="70" cy="50" rx="55" ry="35"/><ellipse cx="130" cy="45" rx="50" ry="32"/></svg>
+  </div>
+
+  <div class="star" style="top:18%;left:42%;animation-delay:0.3s;width:14px;height:14px;"></div>
+  <div class="star" style="top:28%;right:35%;animation-delay:1.1s;width:10px;height:10px;background:#ff9ddf;"></div>
+  <div class="star" style="bottom:22%;left:38%;animation-delay:0.7s;width:16px;height:16px;background:#b87fff;"></div>
+  <div class="star" style="bottom:30%;right:40%;animation-delay:1.5s;width:12px;height:12px;"></div>
+
+  <div class="card-wrapper">
+
+    <div class="sticker sticker-tl">
+      <img src="Applejack.png" alt="Applejack" />
+      <div class="sticker-label">Applejack</div>
+    </div>
+    <div class="sticker sticker-tr">
+      <img src="Twilight.png" alt="Twilight Sparkle" />
+      <div class="sticker-label">Twilight</div>
+    </div>
+    <div class="sticker sticker-bl">
+      <img src="Fluttershy.png" alt="Fluttershy" />
+      <div class="sticker-label">Fluttershy</div>
+    </div>
+    <div class="sticker sticker-br">
+      <img src="Luna.png" alt="Princess Luna" />
+      <div class="sticker-label">Luna</div>
+    </div>
+
+    <div class="center-card">
+      <div class="card-banner">A whole year of friendship</div>
+      <div class="card-title">Happy Birthday</div>
+      <div class="card-name">Shoko</div>
+      <div class="divider"></div>
+      <p class="card-message">
+        One year ago the world got a little brighter when you came into my life.
+        You are kind, wonderful, and truly one of a kind.<br /><br />
+        Here is to you, to friendship, and to all the magic still ahead.
+        <span>Wishing you the most beautiful day.</span>
+      </p>
+      <div class="card-footer">With love, your best friend</div>
+    </div>
+
+  </div>
+
+  <script>
+    const container = document.getElementById('sparkles');
+    const colors = ['#f985c5', '#b87fff', '#ffe66d', '#a8edff', '#ff9ddf', '#ffffff'];
+    for (let i = 0; i < 55; i++) {
+      const dot = document.createElement('div');
+      dot.className = 'sparkle';
+      dot.style.left = Math.random() * 100 + 'vw';
+      dot.style.width = dot.style.height = (4 + Math.random() * 8) + 'px';
+      dot.style.background = colors[Math.floor(Math.random() * colors.length)];
+      dot.style.animationDuration = (6 + Math.random() * 12) + 's';
+      dot.style.animationDelay = (Math.random() * 12) + 's';
+      container.appendChild(dot);
+    }
+  </script>
+</body>
+</html>
